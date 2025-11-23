@@ -1,0 +1,340 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:RecentProjectControl.Controls"
+                    xmlns:viewmodels="using:RecentProjectControl.ViewModels"
+                    xmlns:converters="using:RecentProjectControl.Converters"
+                    xmlns:behaviors="using:RecentProjectControl.Behaviors">
+
+    <!-- ===== ВКЛЮЧЕНИЕ ВНЕШНИХ РЕСУРСОВ ===== -->
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://RecentProjectControl/Controls/SearchBox.axaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <!-- ===== РЕСУРСЫ ЦВЕТОВ ===== -->
+    <Color x:Key="BackgroundColor">#F8F9FE</Color>
+    <Color x:Key="WhiteColor">#FFFFFF</Color>
+    <Color x:Key="TextPrimaryColor">#000000</Color>
+    <Color x:Key="TextSecondaryColor">#99999A</Color>
+    <Color x:Key="BorderLightColor">#CCCCCC</Color>
+    <Color x:Key="ContextMenuHoverColor">#AEDBF1</Color>
+    <!-- ===== Цвет подсветки ===== -->
+    <Color x:Key="HighlightBackground">Yellow</Color>
+
+    <!-- ===== РЕСУРСЫ РАЗМЕРОВ ===== -->
+    <CornerRadius x:Key="MenuCornerRadius">2</CornerRadius>
+    <Thickness x:Key="BorderThicknessMenu">1,1,3,2</Thickness>
+    <!-- ===== Шрифты ===== -->
+    <x:Double x:Key="FontSizeLarge">12</x:Double>
+    <x:Double x:Key="FontSizeSmall">10</x:Double>
+    <!-- ===== Иконки ===== -->
+    <x:Double x:Key="IconSizeLarge">24</x:Double>
+    <x:Double x:Key="IconSizeSmall">16</x:Double>
+    <!-- ===== Длина текста ===== -->
+    <x:Int32 x:Key="FileNameMaxLength">30</x:Int32>
+    <x:Int32 x:Key="FilePathMaxLength">40</x:Int32>
+
+    <!-- ===== ОТСТУПЫ ===== -->
+    <!-- Margin -->
+    <Thickness x:Key="HeaderMargin">12,8,0,8</Thickness>
+    <Thickness x:Key="ScrollViewerMargin">12,0,12,6</Thickness>
+    <Thickness x:Key="ScrollBarMargin">6</Thickness>
+    <Thickness x:Key="IconMargin">0,0,5,0</Thickness>
+    <Thickness x:Key="ProjectInfoMargin">4,0,4,12</Thickness>
+    <!-- Padding -->
+    <Thickness x:Key="PaddingMenuItem">4</Thickness>
+    <Thickness x:Key="TextBlockTopPadding">0,3,0,0</Thickness>
+    <Thickness x:Key="FileNamePadding">0,0,10,0</Thickness>
+    
+    <!-- ===== КОНВЕРТЕРЫ ДЛЯ ОБРЕЗКИ ТЕКСТА ===== -->
+    <converters:FileNameTrimConverter x:Key="FileNameTrimConverter"
+                                      MaxLength="{StaticResource FileNameMaxLength}"/>
+    <converters:FilePathTrimConverter x:Key="FilePathTrimConverter" 
+                                      MaxLength="{StaticResource FilePathMaxLength}"/>
+
+    <!-- ===== РЕСУРСЫ СКРОЛЛБАРА ===== -->
+    <Color x:Key="ScrollBarThumbColor">#AEAFB0</Color>
+    <CornerRadius x:Key="ThumbCornerRadius">3</CornerRadius>
+    <x:Double x:Key="ScrollBarWidth">12</x:Double>
+    <x:Double x:Key="ScrollBarThumbWidth">6</x:Double>
+    <x:Double x:Key="ScrollBarThumbMinHeight">20</x:Double>
+    <x:Double x:Key="ScrollWheelSpeed">20</x:Double>
+
+    <!-- ===== РЕСУРСЫ ИКОНОК ===== -->
+    <Bitmap x:Key="ProjectsIcon">avares://RecentProjectControl/Assets/project_icon.png</Bitmap>
+    <Bitmap x:Key="CopyIcon">avares://RecentProjectControl/Assets/copy_icon.png</Bitmap>
+    <Bitmap x:Key="FolderOpenIcon">avares://RecentProjectControl/Assets/open_folder_icon.png</Bitmap>
+
+    <!-- ===== РЕСУРСЫ ГРАДИЕНТА ===== -->
+    <x:Double x:Key="GradientRectangleHeight">30</x:Double>
+    <LinearGradientBrush x:Key="BottomGradientBrush" StartPoint="0,0" EndPoint="0,50">
+        <GradientStop Color="Transparent" Offset="0"/>
+        <GradientStop Color="{StaticResource BackgroundColor}" Offset="0.5"/>
+        <GradientStop Color="{StaticResource BackgroundColor}" Offset="1"/>
+    </LinearGradientBrush>
+
+    <!-- ===== ОСНОВНОЙ СТИЛЬ КОНТРОЛА ПОСЛЕДНИХ ПРОЕКТОВ ===== -->
+    <ControlTheme x:Key="{x:Type controls:RecentProjects}" TargetType="controls:RecentProjects">
+        <Setter Property="Template">
+            <ControlTemplate TargetType="controls:RecentProjects">
+                <Grid Background="{StaticResource BackgroundColor}">
+                    
+                    <!-- Определение структуры сетки -->
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <!-- Заголовок контрола -->
+                    <TextBlock Grid.Row="0" Grid.Column="0"
+                               Text="Последние проекты"
+                               FontSize="{StaticResource FontSizeLarge}"
+                               Foreground="{StaticResource TextPrimaryColor}"
+                               Margin="{StaticResource HeaderMargin}"
+                               VerticalAlignment="Center"/>
+
+                    <!-- Контрол поиска проектов -->
+                    <controls:SearchBox Name="PART_SearchBox"
+                                               Grid.Row="1"
+                                               Grid.Column="0"
+                                               Grid.ColumnSpan="2"
+                                               HorizontalAlignment="Stretch"
+                                               SearchText="{Binding SearchText, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                                               Margin="{StaticResource ScrollViewerMargin}"/>
+                
+                    <!-- Основной контент со списком проектов -->
+                    <ScrollViewer Name="PART_ScrollViewer"
+                                  Grid.Row="2"
+                                  Grid.Column="0"
+                                  VerticalScrollBarVisibility="Hidden"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  Margin="{StaticResource ScrollViewerMargin}">
+                                  
+                        <ScrollViewer.Template>
+                            <ControlTemplate TargetType="ScrollViewer">
+                                <Grid>
+                                    <ScrollContentPresenter Name="PART_ScrollContentPresenter"
+                                                            Content="{TemplateBinding Content}"
+                                                            Background="{TemplateBinding Background}"/>
+                                </Grid>
+                            </ControlTemplate>
+                        </ScrollViewer.Template>
+
+                        <!-- Список проектов -->
+                        <ItemsControl Name="PART_ItemsControl"
+                                      ItemsSource="{Binding FilteredProjects, RelativeSource={RelativeSource TemplatedParent}}">
+                            <ItemsControl.Template>
+                                <ControlTemplate>
+                                    <ItemsPresenter/>
+                                </ControlTemplate>
+                            </ItemsControl.Template>
+
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <VirtualizingStackPanel />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+
+                            <!-- Шаблон элемента проекта -->
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="viewmodels:RecentProjectsViewModel">
+                                    <Border Background="{StaticResource BackgroundColor}">
+                                        
+                                        <!-- Контекстное меню для проекта -->
+                                        <Border.ContextMenu>
+                                            <ContextMenu FontSize="{StaticResource FontSizeSmall}">
+                                                <MenuItem Header="Открыть расположение файла" 
+                                                          Command="{Binding OpenLocationCommand}">
+                                                    <MenuItem.Icon>
+                                                        <Image Source="{StaticResource FolderOpenIcon}" />
+                                                    </MenuItem.Icon>
+                                                </MenuItem>
+                                                <MenuItem Header="Копировать путь к файлу" 
+                                                          Command="{Binding CopyPathCommand}">
+                                                    <MenuItem.Icon>
+                                                        <Image Source="{StaticResource CopyIcon}" />
+                                                    </MenuItem.Icon>
+                                                </MenuItem>
+                                            </ContextMenu>
+                                        </Border.ContextMenu>
+                                        
+                                        <!-- Визуальное представление проекта -->
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            
+                                            <!-- Иконка проекта -->
+                                            <Image Grid.Column="0"
+                                                   Width="{StaticResource IconSizeLarge}" 
+                                                   Height="{StaticResource IconSizeLarge}"
+                                                   Margin="{StaticResource IconMargin}"
+                                                   Source="{StaticResource ProjectsIcon}"
+                                                   VerticalAlignment="Top"
+                                                   HorizontalAlignment="Left"/>
+                                                   
+                                            <!-- Информация о проекте -->
+                                            <StackPanel Grid.Column="1" Margin="{StaticResource ProjectInfoMargin}">
+                                                <!-- Название проекта с подсветкой поиска -->
+                                                <TextBlock FontWeight="Bold"
+                                                           Foreground="{StaticResource TextPrimaryColor}"
+                                                           Padding="{StaticResource FileNamePadding}"
+                                                           behaviors:TextHighlightBehavior.Text="{Binding FileName, Converter={StaticResource FileNameTrimConverter}}"
+                                                           behaviors:TextHighlightBehavior.HighlightText="{Binding SearchText, RelativeSource={RelativeSource AncestorType=controls:RecentProjects}}"
+                                                           behaviors:TextHighlightBehavior.HighlightBrush="{StaticResource HighlightBackground}"/>
+                                                           
+                                                <!-- Путь к проекту -->
+                                                <TextBlock Text="{Binding FilePath, Converter={StaticResource FilePathTrimConverter}}"
+                                                           FontSize="{StaticResource FontSizeSmall}"
+                                                           Foreground="{StaticResource TextSecondaryColor}"
+                                                           Padding="{StaticResource TextBlockTopPadding}"/>
+                                            </StackPanel>
+                                            
+                                            <!-- Дата изменения проекта -->
+                                            <TextBlock Grid.Column="2" 
+                                                       Text="{Binding ModifiedDate, StringFormat='dd.MM.yyyy HH:mm'}"
+                                                       FontSize="{StaticResource FontSizeSmall}" 
+                                                       Foreground="{StaticResource TextSecondaryColor}" 
+                                                       HorizontalAlignment="Right" 
+                                                       Padding="{StaticResource TextBlockTopPadding}"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                    
+                    <!-- Градиентная полоса для прозрачной нижней границы -->
+                    <Rectangle Grid.Row="2"
+                               Grid.Column="0"
+                               Opacity="1"
+                               Height="{StaticResource GradientRectangleHeight}"
+                               VerticalAlignment="Bottom"
+                               HorizontalAlignment="Stretch"
+                               IsHitTestVisible="False"
+                               ZIndex="1"
+                               Fill="{StaticResource BottomGradientBrush}"/>
+                   
+                    <!-- Кастомный скроллбар -->
+                    <ScrollBar Name="PART_CustomScrollBar"
+                               Grid.Row="2"
+                               Grid.Column="1"
+                               Orientation="Vertical"
+                               Width="{StaticResource ScrollBarWidth}"
+                               VerticalAlignment="Stretch"
+                               HorizontalAlignment="Right"
+                               Opacity="0"
+                               IsHitTestVisible="False"
+                               Minimum="0"
+                               Maximum="1"
+                               ViewportSize="1"
+                               Value="0"
+                               Margin="{StaticResource ScrollBarMargin}"/>
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+
+        <!-- ===== СТИЛЬ ДЛЯ КАСТОМНОГО СКРОЛЛБАРА ===== -->
+        <Style Selector="^ /template/ ScrollBar#PART_CustomScrollBar">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+                        
+            <Setter Property="Template">
+                <ControlTemplate TargetType="ScrollBar">
+                    <Border Background="Transparent">
+                        <Track Name="PART_Track"
+                               IsDirectionReversed="False"
+                               Minimum="{TemplateBinding Minimum}"
+                               Maximum="{TemplateBinding Maximum}"
+                               Orientation="{TemplateBinding Orientation}"
+                               Value="{TemplateBinding Value, Mode=TwoWay}"
+                               ViewportSize="{TemplateBinding ViewportSize}">
+                            <Track.Thumb>
+                                <Thumb Name="PART_Thumb"
+                                       Background="{StaticResource ScrollBarThumbColor}"
+                                       BorderBrush="Transparent"
+                                       Width="{StaticResource ScrollBarThumbWidth}"
+                                       MinHeight="{StaticResource ScrollBarThumbMinHeight}">
+                                    <Thumb.Styles>
+                                        <!-- Базовый стиль ползунка -->
+                                        <Style Selector="Thumb">
+                                            <Setter Property="Template">
+                                                <ControlTemplate TargetType="Thumb">
+                                                    <Border Background="{TemplateBinding Background}"
+                                                            CornerRadius="{StaticResource ThumbCornerRadius}"/>
+                                                </ControlTemplate>
+                                            </Setter>
+                                        </Style>
+                                    </Thumb.Styles>
+                                </Thumb>
+                            </Track.Thumb>
+                        </Track>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+    </ControlTheme>
+
+    <!-- ===== СТИЛИ КОНТЕКСТНОГО МЕНЮ ===== -->
+    <!-- Основной стиль ContextMenu -->
+    <ControlTheme x:Key="{x:Type ContextMenu}" TargetType="ContextMenu">
+        <Setter Property="Template">
+            <ControlTemplate TargetType="ContextMenu">
+                <Border Background="{StaticResource WhiteColor}"
+                        BorderBrush="{StaticResource BorderLightColor}"
+                        BorderThickness="{StaticResource BorderThicknessMenu}"
+                        CornerRadius="{StaticResource MenuCornerRadius}">
+                    <ItemsPresenter Name="PART_ItemsPresenter"/>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <!-- Стиль для пунктов меню -->
+    <ControlTheme x:Key="{x:Type MenuItem}" TargetType="MenuItem">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryColor}"/>
+        <Setter Property="Padding" Value="{StaticResource PaddingMenuItem}"/>
+        
+        <Setter Property="Template">
+            <ControlTemplate TargetType="MenuItem">
+                <Border Name="BackgroundBorder"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        Padding="{TemplateBinding Padding}">
+                    <Grid ColumnDefinitions="Auto,*" VerticalAlignment="Center">
+                        
+                        <!-- Иконка пункта меню -->
+                        <ContentControl Name="PART_Icon"
+                                        Grid.Column="0"
+                                        Content="{TemplateBinding Icon}"
+                                        Width="{StaticResource IconSizeSmall}"
+                                        Height="{StaticResource IconSizeSmall}"
+                                        Margin="{StaticResource IconMargin}"
+                                        VerticalAlignment="Center"
+                                        HorizontalAlignment="Center"
+                                        IsVisible="{TemplateBinding Icon, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+                        
+                        <!-- Текст пункта меню -->
+                        <ContentPresenter Name="PART_Header"
+                                          Grid.Column="1"
+                                          Content="{TemplateBinding Header}"
+                                          VerticalAlignment="Center"/>
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        
+        <!-- Стиль при наведении на пункт меню -->
+        <Style Selector="^:pointerover /template/ Border#BackgroundBorder">
+            <Setter Property="Background" Value="{StaticResource ContextMenuHoverColor}"/>
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+	  <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Avalonia" Version="11.3.6" />
+		<PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.6" />
+		<PackageReference Include="Avalonia.Desktop" Version="11.3.6" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<AvaloniaResource Include="Controls\**" />
+		<AvaloniaResource Include="ViewModels\**" />
+		<AvaloniaResource Include="Assets\**" />
+	</ItemGroup>
+
+	<PropertyGroup>
+		<NeutralLanguage>ru-RU</NeutralLanguage>
+	</PropertyGroup>
+</Project>

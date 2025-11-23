@@ -1,0 +1,15 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:RecentProjectControl.Controls"
+        xml:lang="ru-RU"
+        x:Class="DemoProject.MainWindow"
+        Title="Recent Projects Demo"
+        Width="1000" Height="500">
+    
+    <Grid ColumnDefinitions="*, 300" RowDefinitions="*, 40">
+    <Border Margin="5" Grid.Column="0" Grid.Row="0"
+            BorderBrush="Blue" BorderThickness="2">
+      <controls:RecentProjects x:Name="RecentProjects" />
+    </Border>
+    </Grid>
+</Window>

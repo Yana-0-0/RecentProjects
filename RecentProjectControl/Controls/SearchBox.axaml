@@ -1,0 +1,105 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:RecentProjectControl.Controls">
+    
+    <!-- ===== РЕСУРСЫ ЦВЕТОВ ===== -->
+    <Color x:Key="SearchBoxBackgroundColor">#FFFFFF</Color>
+    <Color x:Key="SearchBoxBorderColor">#AFB1B2</Color>
+    <Color x:Key="SearchBoxCaretColor">#000000</Color>
+    <Color x:Key="SearchBoxSelectionColor">#0078D4</Color>
+    <Color x:Key="SearchBoxForegroundColor">#000000</Color>
+
+    <!-- ===== РЕСУРСЫ РАЗМЕРОВ ===== -->
+    <x:Double x:Key="SearchBoxFontSize">12</x:Double>
+    <x:Double x:Key="SearchBoxIconSize">16</x:Double>
+    <CornerRadius x:Key="SearchBoxCornerRadius">2</CornerRadius>
+    <Thickness x:Key="SearchBoxBorderThickness">1</Thickness>
+
+    <!-- ===== РЕСУРСЫ ОТСТУПОВ ===== -->
+    <Thickness x:Key="SearchBoxPadding">8,4</Thickness>
+    <Thickness x:Key="SearchBoxIconMargin">2,0,2,0</Thickness>
+    <Thickness x:Key="TextBoxInnerPadding">8,4</Thickness>
+
+    <!-- ===== РЕСУРСЫ ИКОНОК ===== -->
+    <Bitmap x:Key="LoupeIcon">avares://RecentProjectControl/Assets/loupe_icon.png</Bitmap>
+
+    <!-- ===== ОСНОВНОЙ СТИЛЬ КОНТРОЛА ПОИСКА ===== -->
+    <ControlTheme x:Key="{x:Type controls:SearchBox}" TargetType="controls:SearchBox">
+        <Setter Property="Background" Value="{StaticResource SearchBoxBackgroundColor}"/>
+        <Setter Property="BorderThickness" Value="{StaticResource SearchBoxBorderThickness}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource SearchBoxBorderColor}"/>
+        <Setter Property="Padding" Value="{StaticResource SearchBoxPadding}"/>
+        <Setter Property="FontSize" Value="{StaticResource SearchBoxFontSize}"/>
+        <Setter Property="VerticalAlignment" Value="Top"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        
+        <Setter Property="Template">
+            <ControlTemplate TargetType="controls:SearchBox">
+                <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{StaticResource SearchBoxCornerRadius}">
+                    <Grid ColumnDefinitions="*,Auto" Margin="0">
+                        
+                        <!-- Поле ввода поиска -->
+                        <TextBox Grid.Column="0"
+                                 Name="PART_SearchTextBox"
+                                 Text="{Binding SearchText, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                                 Background="Transparent"
+                                 Padding="{StaticResource TextBoxInnerPadding}"
+                                 VerticalAlignment="Center"
+                                 VerticalContentAlignment="Center"
+                                 CaretBrush="{StaticResource SearchBoxCaretColor}"
+                                 SelectionBrush="{StaticResource SearchBoxSelectionColor}"
+                                 SelectionForegroundBrush="{StaticResource SearchBoxForegroundColor}"
+                                 IsHitTestVisible="True"
+                                 TextWrapping="NoWrap">
+                                 
+                            <TextBox.Template>
+                                <ControlTemplate TargetType="TextBox">
+                                    <Border Background="{TemplateBinding Background}"
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                            Padding="{TemplateBinding Padding}">
+                                            
+                                        <ScrollViewer Name="PART_ScrollViewer"
+                                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                      HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                      IsEnabled="{TemplateBinding IsEnabled}"
+                                                      Background="Transparent"
+                                                      AllowAutoHide="False">
+
+                                           <TextPresenter Name="PART_TextPresenter"
+                                                           Text="{TemplateBinding Text}"
+                                                           TextWrapping="{TemplateBinding TextWrapping}"
+                                                           TextAlignment="{TemplateBinding TextAlignment}"
+                                                           Background="Transparent"
+                                                           CaretIndex="{TemplateBinding CaretIndex, Mode=TwoWay}"
+                                                           CaretBrush="{TemplateBinding CaretBrush}"
+                                                           SelectionBrush="{TemplateBinding SelectionBrush}"
+                                                           SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}"
+                                                           PasswordChar="{TemplateBinding PasswordChar}"
+                                                           RevealPassword="{TemplateBinding RevealPassword}"
+                                                           IsHitTestVisible="True"/>
+                                                           
+                                        </ScrollViewer>
+                                    </Border>
+                                </ControlTemplate>
+                            </TextBox.Template>
+                        </TextBox>
+                        
+                        <!-- Иконка поиска -->
+                        <Image Grid.Column="1"
+                               Source="{StaticResource LoupeIcon}"
+                               Width="{StaticResource SearchBoxIconSize}" 
+                               Height="{StaticResource SearchBoxIconSize}"
+                               Margin="{StaticResource SearchBoxIconMargin}"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Right"/>
+                               
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+</ResourceDictionary>
